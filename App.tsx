@@ -254,6 +254,23 @@ export interface CountryInfo {
 
 export const AIRTEL_COUNTRIES: CountryInfo[] = [
   {
+    id: 'CM',
+    nameEn: 'Cameroon',
+    nameFr: 'Cameroun',
+    dialCode: '+237',
+    flag: '🇨🇲',
+    defaultLang: 'fr',
+    airtelBrand: 'MoMo Cameroon',
+    minDigits: 9,
+    maxDigits: 9,
+    validPrefixes: [],
+    placeholder: '6 70 00 00 00',
+    example: '6 70 00 00 00',
+    timezones: ['Africa/Douala'],
+    descriptionEn: '9 digits required (format: X XX XX XX XX)',
+    descriptionFr: '9 chiffres requis (format : X XX XX XX XX)',
+  },
+  {
     id: 'CD',
     nameEn: 'Democratic Republic of the Congo',
     nameFr: 'Rép. Dém. du Congo (RDC)',
@@ -514,6 +531,15 @@ export function formatPhoneNumber(digits: string, country: CountryInfo): string 
     return `${d.slice(0, 3)} ${d.slice(3, 7)}`;
   }
 
+  // 9 digits (Cameroon): X XX XX XX XX
+  if (country.id === 'CM') {
+    if (d.length <= 1) return d;
+    if (d.length <= 3) return `${d.slice(0, 1)} ${d.slice(1)}`;
+    if (d.length <= 5) return `${d.slice(0, 1)} ${d.slice(1, 3)} ${d.slice(3)}`;
+    if (d.length <= 7) return `${d.slice(0, 1)} ${d.slice(1, 3)} ${d.slice(3, 5)} ${d.slice(5)}`;
+    return `${d.slice(0, 1)} ${d.slice(1, 3)} ${d.slice(3, 5)} ${d.slice(5, 7)} ${d.slice(7, 9)}`;
+  }
+
   // 9 digits (Congo, DRC, Rwanda, Zambia): XX XXX XXXX
   if (country.minDigits === 9 && country.maxDigits === 9) {
     if (d.length <= 2) return d;
@@ -613,10 +639,10 @@ export function validateAirtelPhone(
 export const validateMoMoPhone = validateAirtelPhone;
 
 /**
- * Default country is Democratic Republic of the Congo (RDC / +243).
+ * Default country is Cameroon (+237).
  * Auto-detection of language or location is disabled per requirements.
  */
-export const DEFAULT_COUNTRY: CountryInfo = AIRTEL_COUNTRIES[0]; // DRC (CD, +243)
+export const DEFAULT_COUNTRY: CountryInfo = AIRTEL_COUNTRIES[0]; // Cameroon (CM, +237)
 
 export function detectUserCountry(): CountryInfo {
   return DEFAULT_COUNTRY;
